@@ -28,6 +28,7 @@
 - `status`：`confirmed`（已訂好或使用者確定）、`tentative`（待確認）、`candidate`（候選）。AI 查到但使用者還沒決定的一律 `candidate`；資訊不確定的一律 `tentative`。
 - `source`：`{ "label": "來源名稱", "url": "…", "accessedAt": "YYYY-MM-DD", "kind": "user|web|gmail|weather|ai" }`。每筆 AI 查得的資料都要有來源與查詢日期；使用者口述的用 `kind: "user"`。
 - 營業時間、價格、交通班次等易變動資訊，加上 `"volatile": true`，HTML 會顯示「出發前請再確認」。
+- 交通的移動時間、班次、票價只採用 Google 地圖的查詢結果，並在 `source` 註明查詢條件（日期與時間）；不可自行估算（做法見 trip-research）。
 - 查不到就說查不到，留給使用者或記成未決事項；寧缺勿編。
 
 ## 當地語言

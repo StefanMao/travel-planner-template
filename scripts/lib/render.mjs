@@ -44,6 +44,8 @@ const CAP = {
   flightsPerPage: 3,
   lodgingsPerPage: 2,
   transportPerPage: 3,
+  // 同一頁放 1、2、3 張卡片時，單張卡片可容納的行數上限（欄越多越窄）
+  transportLinesByCols: { 1: 90, 2: 44, 3: 30 },
   foodPerPage: 6,
   shoppingPerPage: 24,
   contactsPerPage: 6,
@@ -378,7 +380,15 @@ ${has(t.details) ? `<ul class="bullets">${t.details.map((d) => `<li>${esc(d)}</l
 ${t.volatile ? `<p>${volatileNote(true)}</p>` : ''}
 ${t.url ? `<p class="link-line">${urlLink(t.url)}</p>` : ''}${secretLine(t.id)}${sourceLine(t.source)}
 </article>`;
-    const bodies = chunk(data.transport, CAP.transportPerPage).map((list) => `<div class="cols-3">${list.map(card).join('')}</div>`);
+    // 說明很長的卡片（例如機場往返的多條路線）放不進三欄或兩欄，改成每頁較少張。
+    const tWeight = (t) => 4 + lines(`${t.summary || ''}`, 18) + (t.details || []).reduce((n, d) => n + lines(d, 18), 0);
+    const tPages = [];
+    for (const t of data.transport) {
+      const last = tPages[tPages.length - 1];
+      const fits = last && last.length < CAP.transportPerPage && Math.max(tWeight(t), ...last.map(tWeight)) <= CAP.transportLinesByCols[last.length + 1];
+      if (fits) last.push(t); else tPages.push([t]);
+    }
+    const bodies = tPages.map((list) => `<div class="cols-${list.length}">${list.map(card).join('')}</div>`);
     addChapter('transport', bodies);
   }
 

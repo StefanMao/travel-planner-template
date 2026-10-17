@@ -181,6 +181,7 @@ figcaption { font-size: 11px; color: var(--ink-soft); margin-top: 4px; text-alig
 
 .split { display: grid; gap: 22px; height: 100%; min-height: 0; }
 .cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.cols-1 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
 .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start; }
 
 /* ── 封面 ──────────────────────────────────── */
@@ -525,7 +526,7 @@ dialog { color: var(--ink); font-size: 15px; line-height: 1.6; }
   .mode-compact .page-body { flex: none; }
   .mode-compact .run-trip { display: none; }
   .mode-compact .cover, .mode-compact .toc, .mode-compact .split, .mode-compact .day-layout, .mode-compact .essay,
-  .mode-compact .cols-2, .mode-compact .cols-3, .mode-compact .stops, .mode-compact .phrases { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; }
+  .mode-compact .cols-1, .mode-compact .cols-2, .mode-compact .cols-3, .mode-compact .stops, .mode-compact .phrases { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; }
   .mode-compact .day-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mode-compact .cover-art { min-height: 300px; }
   .mode-compact .cover-text { padding: 24px 20px; }
