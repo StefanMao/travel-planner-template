@@ -1,0 +1,561 @@
+{
+  "$schema": "../../schema/trip.schema.json",
+  "schemaVersion": 1,
+  "trip": {
+    "id": "tokyo-sample",
+    "title": "東京・鎌倉 春日小旅",
+    "subtitle": "四天三夜，從淺草的晨鐘走到鎌倉的海風",
+    "startDate": "2027-04-08",
+    "endDate": "2027-04-11",
+    "travelers": ["小安", "阿遠"],
+    "style": {
+      "pace": "悠閒，每天 3 到 5 個點",
+      "budget": "中等",
+      "diet": "不吃生蝦（過敏）"
+    },
+    "coverImage": { "src": "cover.jpg", "alt": "抽象插圖：朝陽、鳥居與起伏的綠色山丘" },
+    "theme": "terracotta",
+    "backCoverNote": "願路上的每一陣風，都替你記得這趟旅程。"
+  },
+  "countries": [
+    {
+      "id": "jp",
+      "name": { "local": "日本", "zh": "日本" },
+      "currency": {
+        "code": "JPY",
+        "name": "日圓",
+        "rate": "1 JPY ≈ 0.21 TWD（範例數字）",
+        "rateSource": { "label": "範例資料，出發前請查詢銀行牌告", "kind": "ai" }
+      },
+      "voltage": "100V（台灣電器多可直接使用，請確認變壓範圍）",
+      "plugTypes": ["A", "B"],
+      "language": "日語",
+      "langCode": "ja",
+      "emergency": [
+        { "label": "警察", "number": "110" },
+        { "label": "消防、救護車", "number": "119" }
+      ]
+    }
+  ],
+  "cities": [
+    { "id": "tokyo", "name": { "local": "東京", "zh": "東京" }, "countryId": "jp", "timezone": "Asia/Tokyo", "utcOffset": "UTC+9（比台灣快 1 小時）", "lat": 35.6895, "lon": 139.6917 },
+    { "id": "kamakura", "name": { "local": "鎌倉", "zh": "鎌倉" }, "countryId": "jp", "timezone": "Asia/Tokyo", "utcOffset": "UTC+9（比台灣快 1 小時）", "lat": 35.3192, "lon": 139.5467 }
+  ],
+  "overview": {
+    "summary": "春天的東京：淺草的老街、明治神宮的森林、鎌倉的大佛與海，最後在築地吃一頓早餐再回家。",
+    "weather": "四月上旬平均氣溫約 10–19°C，早晚偏涼，偶有春雨（氣候概況，非預報）。",
+    "weatherSource": { "label": "範例資料：氣候概況", "kind": "ai" },
+    "notes": ["櫻花季人潮多，熱門餐廳建議提早訂位。", "日本多數地方可刷卡與交通卡，但小店仍以現金為主。"]
+  },
+  "flights": [
+    {
+      "id": "flight-out",
+      "airline": "示範航空 Example Air（虛構）",
+      "flightNo": "XA 801",
+      "from": { "airport": "TPE", "city": "台北桃園", "terminal": "第二航廈", "date": "2027-04-08", "time": "06:40" },
+      "to": { "airport": "HND", "city": "東京羽田", "terminal": "第三航廈", "date": "2027-04-08", "time": "10:40" },
+      "status": "confirmed",
+      "source": { "label": "範例資料（虛構航班）", "kind": "user" }
+    },
+    {
+      "id": "flight-back",
+      "airline": "示範航空 Example Air（虛構）",
+      "flightNo": "XA 802",
+      "from": { "airport": "HND", "city": "東京羽田", "terminal": "第三航廈", "date": "2027-04-11", "time": "15:45" },
+      "to": { "airport": "TPE", "city": "台北桃園", "terminal": "第二航廈", "date": "2027-04-11", "time": "18:30" },
+      "notes": "建議起飛前 2 小時抵達機場。",
+      "status": "confirmed",
+      "source": { "label": "範例資料（虛構航班）", "kind": "user" }
+    }
+  ],
+  "lodgings": [
+    {
+      "id": "hotel-asakusa",
+      "name": { "local": "さくら小路ホテル浅草", "zh": "櫻小路飯店淺草（虛構）" },
+      "cityId": "tokyo",
+      "summary": "走路五分鐘就到雷門，窗外看得見晴空塔的小旅店。",
+      "address": { "local": "東京都台東区浅草0-0-0（虛構地址）", "zh": "淺草，雷門附近" },
+      "phone": "+81-3-0000-0000",
+      "checkIn": { "date": "2027-04-08", "time": "15:00" },
+      "checkOut": { "date": "2027-04-11", "time": "11:00" },
+      "mapQuery": "雷門 浅草",
+      "image": { "src": "hotel.jpg", "alt": "抽象插圖：米色的旅館外觀", "caption": "櫻小路飯店（示意插圖）" },
+      "notes": "可提早寄放行李。",
+      "status": "confirmed",
+      "source": { "label": "範例資料（虛構飯店）", "kind": "user" }
+    }
+  ],
+  "transport": [
+    {
+      "id": "tp-airport-in",
+      "kind": "airport",
+      "title": "羽田機場 → 淺草",
+      "summary": "京急線直通都營淺草線，免轉車約 45 分鐘。",
+      "date": "2027-04-08",
+      "details": ["在羽田機場第三航廈站搭乘往「押上」或「青砥」方向的直通列車。", "在「淺草」站下車，A4 出口離飯店最近。"],
+      "volatile": true,
+      "status": "confirmed",
+      "source": { "label": "京急電鐵官方網站", "url": "https://www.keikyu.co.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+    },
+    {
+      "id": "tp-suica",
+      "kind": "pass",
+      "title": { "local": "Suica", "zh": "西瓜卡（交通 IC 卡）" },
+      "summary": "搭車、便利商店、自動販賣機都能用，可加入手機錢包。",
+      "details": ["iPhone 可在 Apple 錢包直接新增 Suica。", "實體卡發售情況時有變動，出發前請再確認。"],
+      "volatile": true,
+      "status": "confirmed",
+      "source": { "label": "JR 東日本官方網站", "url": "https://www.jreast.co.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+    },
+    {
+      "id": "tp-enoden",
+      "kind": "ticket",
+      "title": { "local": "江ノ電 1日乗車券「のりおりくん」", "zh": "江之電一日券" },
+      "summary": "第 3 天在鎌倉、長谷之間來回時使用。",
+      "date": "2027-04-10",
+      "volatile": true,
+      "status": "tentative",
+      "source": { "label": "江之島電鐵官方網站", "url": "https://www.enoden.co.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-04-08",
+      "cityId": "tokyo",
+      "theme": "抵達，與淺草的第一聲晨鐘",
+      "summary": "落地後直奔淺草，放好行李，傍晚走進雷門。",
+      "lodgingId": "hotel-asakusa",
+      "weather": "晴時多雲，約 12–19°C（範例）",
+      "stops": [
+        {
+          "id": "d1-airport",
+          "type": "transport",
+          "time": "11:20",
+          "name": { "local": "羽田空港第3ターミナル駅", "zh": "羽田機場第三航廈站" },
+          "summary": "出關、買好 Suica，搭上往淺草的直通列車。",
+          "next": { "mode": "京急線直通都營淺草線", "duration": "約 45 分", "cost": "約 600 日圓" },
+          "status": "confirmed"
+        },
+        {
+          "id": "d1-hotel",
+          "type": "lodging",
+          "time": "13:00",
+          "name": { "local": "さくら小路ホテル浅草", "zh": "櫻小路飯店（虛構）" },
+          "summary": "先寄放行李，輕裝上路。",
+          "next": { "mode": "步行", "duration": "5 分" },
+          "details": { "address": { "local": "東京都台東区浅草0-0-0（虛構地址）", "zh": "淺草" }, "phone": "+81-3-0000-0000", "mapQuery": "雷門 浅草" },
+          "status": "confirmed"
+        },
+        {
+          "id": "d1-sensoji",
+          "type": "sight",
+          "time": "14:00-15:30",
+          "name": { "local": "浅草寺", "zh": "淺草寺" },
+          "summary": "穿過朱紅的雷門，在香煙繚繞裡，讀懂這座城最老的信仰。",
+          "next": { "mode": "步行", "duration": "1 分" },
+          "details": {
+            "address": { "local": "東京都台東区浅草2-3-1", "zh": "淺草寺" },
+            "hours": "本堂約 6:00–17:00（10 月至 3 月 6:30 開門）",
+            "url": "https://www.senso-ji.jp/",
+            "mapQuery": "浅草寺",
+            "image": { "src": "asakusa.jpg", "alt": "抽象插圖：紅色的大提燈與門", "caption": "雷門的大提燈（示意插圖）" },
+            "notes": "寺內可抽籤，抽到「凶」可綁在旁邊的架子上。",
+            "volatile": true
+          },
+          "status": "confirmed",
+          "source": { "label": "淺草寺官方網站", "url": "https://www.senso-ji.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        },
+        {
+          "id": "d1-nakamise",
+          "type": "shopping",
+          "time": "15:30",
+          "name": { "local": "仲見世通り", "zh": "仲見世商店街" },
+          "summary": "兩百多公尺的參道小店，人形燒的甜香一路相隨。",
+          "next": { "mode": "步行", "duration": "8 分" },
+          "details": { "mapQuery": "仲見世通り", "notes": "邊走邊吃在參道上不被鼓勵，買了請在店門口吃完。" },
+          "status": "confirmed"
+        },
+        {
+          "id": "d1-dinner",
+          "type": "food",
+          "time": "18:00",
+          "name": { "local": "うなぎ処 そら", "zh": "鰻魚飯老店（虛構）" },
+          "summary": "炭火慢烤的蒲燒鰻，醬汁滲進每一粒米飯。",
+          "next": { "mode": "步行＋地鐵", "duration": "約 20 分", "cost": "約 200 日圓" },
+          "details": {
+            "address": { "local": "東京都台東区浅草0-0-1（虛構地址）", "zh": "淺草" },
+            "hours": "11:30–14:00、17:00–20:30，週三公休",
+            "reservation": "尚未訂位，人氣店建議提早預約",
+            "booked": false,
+            "dishes": ["鰻重（上）", "肝吸い（鰻魚肝湯）"],
+            "backup": "若客滿，改去口袋名單的「天丼 ひかり」。",
+            "volatile": true
+          },
+          "status": "tentative",
+          "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+        },
+        {
+          "id": "d1-skytree",
+          "type": "sight",
+          "time": "20:00",
+          "name": { "local": "東京スカイツリー", "zh": "東京晴空塔" },
+          "summary": "如果還有力氣，就去看看整座城市的燈海。",
+          "details": { "url": "https://www.tokyo-skytree.jp/", "mapQuery": "東京スカイツリー", "notes": "門票價格依日期浮動，請於官網確認。", "volatile": true },
+          "status": "candidate",
+          "source": { "label": "東京晴空塔官方網站", "url": "https://www.tokyo-skytree.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        }
+      ],
+      "rainPlan": "下雨時把晴空塔換成「すみだ北斎美術館」（墨田北齋美術館），室內看浮世繪。",
+      "essay": {
+        "title": "一尊觀音，與一座城的起點",
+        "body": [
+          "相傳在推古天皇三十六年（628 年），檜前濱成、竹成兄弟在隅田川撒網捕魚，網中撈起一尊小小的觀音像；地方上的土師中知認出那是聖觀世音菩薩，便將自家改為佛堂供奉。這段緣起是淺草寺流傳至今的開山故事，屬於寺院傳承，宜以「相傳」視之。",
+          "可以查證的是，淺草寺一般被視為東京最古老的寺院。江戶時代，德川家康將它定為幕府的祈願所，門前町隨之繁盛，成為庶民遊樂的中心。1945 年的東京大空襲中，本堂等堂宇遭燒毀，現在的本堂於 1958 年重建落成。",
+          "雷門同樣毀於戰火，1960 年由松下電器創辦人松下幸之助捐資重建，門下那盞巨大的紅色提燈，從此成為淺草最為人熟知的風景。走進仲見世通時不妨記得：腳下這條參道，連起的是一千多年的信仰，也是一座城市在灰燼裡重新站起來的記憶。"
+        ],
+        "image": { "src": "asakusa.jpg", "alt": "抽象插圖：紅色的大提燈與門" },
+        "sources": [
+          { "title": "淺草寺官方網站", "url": "https://www.senso-ji.jp/", "accessedAt": "2026-10-17" },
+          { "title": "Wikipedia：Sensō-ji", "url": "https://en.wikipedia.org/wiki/Sens%C5%8D-ji", "accessedAt": "2026-10-17" },
+          { "title": "Wikipedia：Kaminarimon", "url": "https://en.wikipedia.org/wiki/Kaminarimon", "accessedAt": "2026-10-17" }
+        ]
+      }
+    },
+    {
+      "date": "2027-04-09",
+      "cityId": "tokyo",
+      "theme": "森林與十字路口",
+      "summary": "早上走進明治神宮的森林，下午在澀谷看城市的脈動。",
+      "lodgingId": "hotel-asakusa",
+      "weather": "多雲，約 11–18°C（範例）",
+      "stops": [
+        {
+          "id": "d2-meiji",
+          "type": "sight",
+          "time": "09:00-10:30",
+          "name": { "local": "明治神宮", "zh": "明治神宮" },
+          "summary": "一片百年前親手種下的森林，安靜得聽得見碎石的聲音。",
+          "next": { "mode": "步行", "duration": "10 分" },
+          "details": {
+            "address": { "local": "東京都渋谷区代々木神園町1-1", "zh": "明治神宮" },
+            "hours": "日出到日落，每月開閉門時間不同",
+            "url": "https://www.meijijingu.or.jp/",
+            "mapQuery": "明治神宮",
+            "volatile": true
+          },
+          "status": "confirmed",
+          "source": { "label": "明治神宮官方網站", "url": "https://www.meijijingu.or.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        },
+        {
+          "id": "d2-takeshita",
+          "type": "shopping",
+          "time": "11:00",
+          "name": { "local": "竹下通り", "zh": "竹下通" },
+          "summary": "可麗餅與古著店擠在一起，是原宿最熱鬧的那條小路。",
+          "next": { "mode": "步行", "duration": "5 分" },
+          "details": { "mapQuery": "竹下通り" },
+          "status": "confirmed"
+        },
+        {
+          "id": "d2-lunch",
+          "type": "food",
+          "time": "12:30",
+          "name": { "local": "喫茶ひなた", "zh": "向陽喫茶（虛構）" },
+          "summary": "老派喫茶店的拿坡里義大利麵，和一杯手沖咖啡。",
+          "next": { "mode": "JR 山手線", "duration": "約 3 分", "cost": "約 150 日圓" },
+          "details": { "dishes": ["拿坡里義大利麵", "布丁"], "booked": false, "hours": "10:00–18:00", "volatile": true },
+          "status": "confirmed",
+          "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+        },
+        {
+          "id": "d2-scramble",
+          "type": "sight",
+          "time": "14:30",
+          "name": { "local": "渋谷スクランブル交差点", "zh": "澀谷十字路口" },
+          "summary": "綠燈一亮，數百人從四面八方同時出發。",
+          "next": { "mode": "步行", "duration": "3 分" },
+          "details": { "mapQuery": "渋谷スクランブル交差点" },
+          "status": "confirmed"
+        },
+        {
+          "id": "d2-shibuya-sky",
+          "type": "sight",
+          "time": "16:30-18:00",
+          "name": { "local": "SHIBUYA SKY", "zh": "澀谷天空展望台" },
+          "summary": "在城市的頂樓等夕陽，看燈一盞一盞亮起來。",
+          "next": { "mode": "地鐵銀座線", "duration": "約 35 分", "cost": "約 250 日圓" },
+          "details": {
+            "url": "https://www.shibuya-scramble-square.com/sky/",
+            "reservation": "已預約 16:30 入場",
+            "booked": true,
+            "notes": "頂樓不能帶包包，需寄放置物櫃。",
+            "volatile": true
+          },
+          "status": "confirmed",
+          "source": { "label": "SHIBUYA SKY 官方網站", "url": "https://www.shibuya-scramble-square.com/sky/", "accessedAt": "2026-10-17", "kind": "web" }
+        },
+        {
+          "id": "d2-dinner",
+          "type": "food",
+          "time": "19:30",
+          "name": { "local": "居酒屋 こもれび", "zh": "木漏日居酒屋（虛構）" },
+          "summary": "回淺草前的一間小居酒屋，烤雞串配一杯梅酒。",
+          "details": { "dishes": ["烤雞串拼盤", "玉子燒"], "booked": false },
+          "status": "candidate",
+          "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+        }
+      ],
+      "rainPlan": "雨大時改逛表參道之丘（表参道ヒルズ），晚餐就近解決。",
+      "essay": {
+        "title": "一座被種出來的森林",
+        "body": [
+          "明治神宮供奉明治天皇與昭憲皇太后，於 1920 年鎮座。今天走進參道，高大的樹冠幾乎遮住天空，許多人以為這是一片原始林；事實上，這裡原本多是空曠的土地，森林是人為規劃後種出來的。",
+          "建造之初，日本各地捐獻了約十萬株樹木，樹種約三百六十五種。林學家本多靜六、本鄉高德等人擬定了長期的植生計畫：先以成長較快的針葉樹打底，再讓常綠闊葉樹逐步取而代之，目標是一座不需人力介入、能自行更新的「永遠之森」。一百年後，林相大致朝著當初預想的方向演替。",
+          "1945 年的空襲中，本殿等主要建築遭燒毀，現在的社殿於 1958 年重建。所以這片綠意不只是風景，也是一場跨越世紀的實驗。走在碎石參道上，可以留意頭頂那些常綠的闊葉樹——它們正是當年計畫裡的主角。"
+        ],
+        "image": { "src": "meiji-forest.jpg", "alt": "明治神宮的森林（尚未提供照片）", "caption": "這張圖片故意不存在，用來示範缺圖時的佔位圖" },
+        "sources": [
+          { "title": "明治神宮官方網站", "url": "https://www.meijijingu.or.jp/", "accessedAt": "2026-10-17" },
+          { "title": "Wikipedia：Meiji Shrine", "url": "https://en.wikipedia.org/wiki/Meiji_Shrine", "accessedAt": "2026-10-17" }
+        ]
+      }
+    },
+    {
+      "date": "2027-04-10",
+      "cityId": "kamakura",
+      "theme": "古都與海風",
+      "summary": "搭 JR 到鎌倉，參拜八幡宮，坐江之電去看大佛。",
+      "lodgingId": "hotel-asakusa",
+      "weather": "晴，約 12–20°C（範例）",
+      "stops": [
+        {
+          "id": "d3-train",
+          "type": "transport",
+          "time": "08:30",
+          "name": { "local": "JR 横須賀線", "zh": "JR 橫須賀線：東京 → 鎌倉" },
+          "summary": "從淺草先搭地鐵到東京站，再換 JR 一路往南。",
+          "next": { "mode": "JR 橫須賀線", "duration": "約 1 小時", "cost": "約 950 日圓" },
+          "details": { "volatile": true },
+          "status": "confirmed"
+        },
+        {
+          "id": "d3-hachimangu",
+          "type": "sight",
+          "time": "10:00",
+          "name": { "local": "鶴岡八幡宮", "zh": "鶴岡八幡宮" },
+          "summary": "沿著若宮大路一路走到底，石階上方就是鎌倉的精神中心。",
+          "next": { "mode": "步行", "duration": "10 分" },
+          "details": { "url": "https://www.hachimangu.or.jp/", "mapQuery": "鶴岡八幡宮" },
+          "status": "confirmed",
+          "source": { "label": "鶴岡八幡宮官方網站", "url": "https://www.hachimangu.or.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        },
+        {
+          "id": "d3-lunch",
+          "type": "food",
+          "time": "12:00",
+          "name": { "local": "しらす食堂 波音", "zh": "波音魩仔魚食堂（虛構）" },
+          "summary": "一碗剛燙好的魩仔魚丼，是鎌倉的春天味道。",
+          "next": { "mode": "江之電", "duration": "約 5 分", "cost": "一日券內" },
+          "details": { "dishes": ["釜揚げしらす丼（魩仔魚丼）"], "booked": false, "notes": "魩仔魚有禁漁期，供應狀況請現場確認。", "volatile": true },
+          "status": "tentative",
+          "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+        },
+        {
+          "id": "d3-daibutsu",
+          "type": "sight",
+          "time": "14:00",
+          "name": { "local": "高徳院（鎌倉大仏）", "zh": "高德院・鎌倉大佛" },
+          "summary": "露天端坐七百多年的青銅大佛，安靜地看著來來往往的人。",
+          "next": { "mode": "步行", "duration": "10 分" },
+          "details": {
+            "url": "https://www.kotoku-in.jp/",
+            "mapQuery": "高徳院 鎌倉大仏",
+            "image": { "src": "kamakura.jpg", "alt": "抽象插圖：綠色的坐佛剪影" },
+            "volatile": true
+          },
+          "status": "confirmed",
+          "source": { "label": "高德院官方網站", "url": "https://www.kotoku-in.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        },
+        {
+          "id": "d3-hasedera",
+          "type": "sight",
+          "time": "15:30",
+          "name": { "local": "長谷寺", "zh": "長谷寺" },
+          "summary": "依山而建的寺院，觀景台可以望見由比濱的海。",
+          "details": { "url": "https://www.hasedera.jp/", "mapQuery": "長谷寺 鎌倉" },
+          "status": "candidate",
+          "source": { "label": "長谷寺官方網站", "url": "https://www.hasedera.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        }
+      ],
+      "rainPlan": "下雨時把長谷寺換成鎌倉國寶館，就在八幡宮境內。",
+      "essay": {
+        "title": "屋頂消失之後",
+        "body": [
+          "高德院的阿彌陀如來坐像，俗稱鎌倉大佛，是日本的國寶。依《吾妻鏡》記載，1238 年僧人淨光募款建造木造大佛，1252 年開始鑄造青銅大佛；至於青銅像由誰主持鑄造、確切何時完成，史料多不明確，至今仍有許多未解之處。",
+          "今天我們看到的大佛露天端坐，但它原本安置在一座大佛殿之內。史料記載大佛殿在十四世紀曾數度遭暴風損毀，一般認為在十五世紀末之後便不再重建，大佛從此在戶外迎接風雨。青銅表面那層歲月的色澤，正是長年露天留下的痕跡。",
+          "佛像含台座高約 13 公尺，內部中空，開放時可以入內參觀，看見分段鑄造的接縫。下次抬頭仰望時，不妨想像七百多年前，人們為了這尊佛像所付出的集資與工藝。"
+        ],
+        "image": { "src": "kamakura.jpg", "alt": "抽象插圖：綠色的坐佛剪影" },
+        "sources": [
+          { "title": "高德院官方網站", "url": "https://www.kotoku-in.jp/", "accessedAt": "2026-10-17" },
+          { "title": "Wikipedia：Kōtoku-in", "url": "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in", "accessedAt": "2026-10-17" }
+        ]
+      }
+    },
+    {
+      "date": "2027-04-11",
+      "cityId": "tokyo",
+      "theme": "一頓市場早餐，然後回家",
+      "summary": "早起去築地場外市場，中午退房前往羽田。",
+      "weather": "多雲時晴，約 11–18°C（範例）",
+      "stops": [
+        {
+          "id": "d4-tsukiji",
+          "type": "food",
+          "time": "08:00-09:30",
+          "name": { "local": "築地場外市場", "zh": "築地場外市場" },
+          "summary": "玉子燒、海鮮丼、熱騰騰的味噌湯，市場的早晨最好吃。",
+          "next": { "mode": "地鐵", "duration": "約 25 分", "cost": "約 200 日圓" },
+          "details": { "url": "https://www.tsukiji.or.jp/", "mapQuery": "築地場外市場", "hours": "多數店家早上營業、下午打烊，週日與部分週三公休", "notes": "不吃生蝦，點海鮮丼時記得說明。", "volatile": true },
+          "status": "confirmed",
+          "source": { "label": "築地場外市場官方網站", "url": "https://www.tsukiji.or.jp/", "accessedAt": "2026-10-17", "kind": "web" }
+        },
+        {
+          "id": "d4-checkout",
+          "type": "lodging",
+          "time": "10:30",
+          "name": { "local": "さくら小路ホテル浅草", "zh": "退房（虛構飯店）" },
+          "summary": "收好行李，最後再看一眼窗外的晴空塔。",
+          "next": { "mode": "都營淺草線直通京急線", "duration": "約 45 分", "cost": "約 600 日圓" },
+          "status": "confirmed"
+        },
+        {
+          "id": "d4-flight",
+          "type": "transport",
+          "time": "15:45",
+          "name": { "local": "羽田空港 第3ターミナル", "zh": "XA 802 返回台北" },
+          "summary": "把這幾天的風景，好好收進行李。",
+          "status": "confirmed"
+        }
+      ],
+      "essay": {
+        "title": "市場搬走之後，留下的街",
+        "body": [
+          "築地市場在 1935 年開業。1923 年的關東大地震重創了原本位於日本橋的魚市場，東京需要一座新的中央批發市場，築地因此誕生。此後八十多年，這裡被稱為「東京的廚房」，也成為世界知名的魚市場。",
+          "2018 年 10 月，批發功能正式移轉到江東區的豐洲市場，築地的場內市場隨之關閉。不過，原本服務採買者的「場外市場」並沒有搬走，玉子燒、乾貨、刀具、海鮮丼等小店依舊營業，其中不少已經營了數十年，讓築地保有市場町的生活氣味。",
+          "所以今天來到築地，看見的不是當年拍賣鮪魚的場景，而是一條仍在呼吸的街區。這裡的早晨最熱鬧，許多店家過午便打烊，安排行程時記得早點出門。"
+        ],
+        "sources": [
+          { "title": "築地場外市場官方網站", "url": "https://www.tsukiji.or.jp/", "accessedAt": "2026-10-17" },
+          { "title": "Wikipedia：Tsukiji fish market", "url": "https://en.wikipedia.org/wiki/Tsukiji_fish_market", "accessedAt": "2026-10-17" }
+        ]
+      }
+    }
+  ],
+  "checklists": {
+    "todo": [
+      { "id": "todo-passport", "text": "確認護照效期在回程日後仍有效", "group": "證件" },
+      { "id": "todo-vjw", "text": "填寫 Visit Japan Web 入境資料", "group": "證件", "due": "2027-04-05" },
+      { "id": "todo-insurance", "text": "投保旅平險與不便險", "group": "保險" },
+      { "id": "todo-cash", "text": "換一些日圓現金", "group": "金錢" },
+      { "id": "todo-esim", "text": "購買日本 eSIM 或網卡", "group": "網路" },
+      { "id": "todo-shibuya-sky", "text": "預約 SHIBUYA SKY 入場時段", "group": "預約", "done": true },
+      { "id": "todo-umbrella", "text": "準備輕便折疊傘", "group": "天氣", "tag": "weather", "note": "四月偶有春雨" }
+    ],
+    "packing": [
+      { "id": "pk-passport", "text": "護照", "group": "證件" },
+      { "id": "pk-card", "text": "信用卡（兩張不同發卡組織）", "group": "證件" },
+      { "id": "pk-jacket", "text": "薄外套（早晚溫差大）", "group": "衣物" },
+      { "id": "pk-shoes", "text": "好走的鞋", "group": "衣物" },
+      { "id": "pk-charger", "text": "充電器與行動電源", "group": "電子" },
+      { "id": "pk-bag", "text": "可摺疊購物袋", "group": "其他" }
+    ]
+  },
+  "foodPicks": [
+    {
+      "id": "fp-tendon",
+      "name": { "local": "天丼 ひかり", "zh": "光之天丼（虛構）" },
+      "cityId": "tokyo",
+      "summary": "酥脆的炸蝦與蔬菜堆成小山，醬汁偏甜。",
+      "dishes": ["江戶前天丼"],
+      "hours": "11:00–20:00",
+      "volatile": true,
+      "status": "candidate",
+      "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+    },
+    {
+      "id": "fp-melonpan",
+      "name": { "local": "メロンパン 月あかり", "zh": "月光菠蘿麵包（虛構）" },
+      "cityId": "tokyo",
+      "summary": "外皮酥脆、內裡鬆軟，剛出爐的最好吃。",
+      "status": "candidate",
+      "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+    },
+    {
+      "id": "fp-kamakura-cafe",
+      "name": { "local": "古民家カフェ やまびこ", "zh": "山彥古民家咖啡（虛構）" },
+      "cityId": "kamakura",
+      "summary": "老房子改建的咖啡館，坐在緣側吃一份抹茶聖代。",
+      "dishes": ["抹茶聖代"],
+      "status": "candidate",
+      "source": { "label": "範例資料（虛構店家）", "kind": "user" }
+    }
+  ],
+  "shopping": [
+    { "id": "sh-tenugui", "item": { "local": "手ぬぐい", "zh": "日式手拭巾" }, "where": "淺草", "forWhom": "自己" },
+    { "id": "sh-dove", "item": { "local": "鳩サブレー", "zh": "鴿子餅乾" }, "where": "鎌倉", "forWhom": "同事" },
+    { "id": "sh-knife", "item": "小型料理刀", "where": "築地場外市場", "note": "刀具須託運，不可放隨身行李" }
+  ],
+  "contacts": [
+    {
+      "id": "ct-hotel",
+      "group": "住宿",
+      "label": { "local": "さくら小路ホテル浅草", "zh": "櫻小路飯店（虛構）" },
+      "phone": "+81-3-0000-0000",
+      "address": { "local": "東京都台東区浅草0-0-0（虛構地址）", "zh": "淺草" }
+    },
+    {
+      "id": "ct-teco",
+      "group": "日本",
+      "label": "台北駐日經濟文化代表處",
+      "url": "https://www.roc-taiwan.org/jp/",
+      "note": "急難救助電話請至官網查詢並自行填入。"
+    },
+    {
+      "id": "ct-insurance",
+      "group": "保險",
+      "label": "旅平險海外急難救助專線",
+      "note": "投保後請把保險公司提供的專線填在這裡。"
+    }
+  ],
+  "phrases": [
+    { "id": "ph-excuse", "group": "基本", "zh": "不好意思（叫人、道歉都可以用）", "local": "すみません", "reading": "sumimasen" },
+    { "id": "ph-address", "group": "交通", "zh": "請載我到這個地址", "local": "この住所までお願いします", "reading": "kono jūsho made onegaishimasu" },
+    { "id": "ph-bill", "group": "用餐", "zh": "麻煩結帳", "local": "お会計をお願いします", "reading": "okaikei o onegaishimasu" },
+    { "id": "ph-allergy", "group": "用餐", "zh": "我對蝦子過敏", "local": "エビのアレルギーがあります", "reading": "ebi no arerugī ga arimasu" },
+    { "id": "ph-photo", "group": "基本", "zh": "可以拍照嗎？", "local": "写真を撮ってもいいですか", "reading": "shashin o totte mo ii desu ka" }
+  ],
+  "budget": {
+    "currency": "TWD",
+    "items": [
+      { "category": "機票", "estimate": 12000, "actual": 11800 },
+      { "category": "住宿", "estimate": 15000, "actual": 14600 },
+      { "category": "交通", "estimate": 3000 },
+      { "category": "餐飲", "estimate": 9000 },
+      { "category": "門票", "estimate": 2000 },
+      { "category": "購物", "estimate": 5000, "note": "伴手禮為主" }
+    ]
+  },
+  "journal": [],
+  "openItems": [
+    { "id": "oi-d1-dinner", "text": "第 1 天晚餐的鰻魚飯還沒訂位", "section": "days", "date": "2027-04-08", "createdAt": "2026-10-10", "status": "open" },
+    { "id": "oi-d2-dinner", "text": "第 2 天晚餐還在考慮，是否要回淺草再吃", "section": "days", "date": "2027-04-09", "createdAt": "2026-10-10", "status": "open" },
+    { "id": "oi-hasedera", "text": "長谷寺要不要排進第 3 天，看體力再決定", "section": "days", "date": "2027-04-10", "createdAt": "2026-10-12", "status": "open" },
+    { "id": "oi-insurance", "text": "旅平險還在比較兩家方案", "section": "todo", "createdAt": "2026-10-12", "status": "open" },
+    { "id": "oi-visa", "text": "確認台灣護照入境日本是否需要簽證", "section": "todo", "createdAt": "2026-10-08", "status": "resolved", "resolvedAt": "2026-10-10", "resolution": "短期觀光免簽，已確認（範例）" }
+  ],
+  "meta": {
+    "updatedAt": "2026-10-17",
+    "notes": "本檔為虛構範例：飯店、餐廳、航班皆為虛構；景點為公開知名地點。"
+  }
+}

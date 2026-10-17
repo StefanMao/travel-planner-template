@@ -1,0 +1,1120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/travel-planner-template/trip.schema.json",
+  "title": "旅遊手冊資料 trip.json",
+  "description": "一趟旅行的全部可公開顯示資料。私密資料（確認碼）請放 private/secrets.json，以項目 id 關聯。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "trip"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "trip": {
+      "$ref": "#/$defs/trip"
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/country"
+      }
+    },
+    "cities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/city"
+      }
+    },
+    "overview": {
+      "$ref": "#/$defs/overview"
+    },
+    "flights": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flight"
+      }
+    },
+    "lodgings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lodging"
+      }
+    },
+    "transport": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transportItem"
+      }
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/day"
+      }
+    },
+    "checklists": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "todo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkItem"
+          }
+        },
+        "packing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkItem"
+          }
+        }
+      }
+    },
+    "foodPicks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/foodPick"
+      }
+    },
+    "shopping": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shoppingItem"
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contact"
+      }
+    },
+    "phrases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/phrase"
+      }
+    },
+    "budget": {
+      "$ref": "#/$defs/budget"
+    },
+    "journal": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/journalEntry"
+      }
+    },
+    "openItems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/openItem"
+      }
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "小寫英數與連字號，例如 hotel-1"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "YYYY-MM-DD"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "description": "24 小時制 HH:MM"
+    },
+    "timeRange": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9](\\s*[-–~]\\s*([01][0-9]|2[0-3]):[0-5][0-9])?$",
+      "description": "HH:MM 或 HH:MM-HH:MM"
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "tentative",
+        "candidate"
+      ],
+      "description": "confirmed 已確認、tentative 待確認、candidate 候選"
+    },
+    "text": {
+      "description": "純文字，或「當地語言原文＋中文備註」",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "local"
+          ],
+          "properties": {
+            "local": {
+              "type": "string",
+              "minLength": 1,
+              "description": "當地語言原文"
+            },
+            "zh": {
+              "type": "string",
+              "description": "中文備註"
+            },
+            "reading": {
+              "type": "string",
+              "description": "讀音或羅馬拼音（選填）"
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "來源名稱，例如「官方網站」「使用者提供」「Gmail：信件主旨」"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "kind": {
+          "enum": [
+            "user",
+            "web",
+            "gmail",
+            "weather",
+            "ai"
+          ]
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "description": "相對於該趟旅行 images/ 的檔名"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "volatile": {
+      "type": "boolean",
+      "description": "營業時間、價格等易變資訊，顯示「出發前請再確認」"
+    },
+    "trip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "startDate",
+        "endDate"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "$ref": "#/$defs/date"
+        },
+        "travelers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "暱稱即可，勿填真實全名"
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pace": {
+              "type": "string"
+            },
+            "budget": {
+              "type": "string"
+            },
+            "diet": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "coverImage": {
+          "$ref": "#/$defs/image"
+        },
+        "theme": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "色系代號，對應 themes/<代號>.json；可用 node scripts/theme.mjs list 查看"
+        },
+        "backCoverNote": {
+          "type": "string"
+        }
+      }
+    },
+    "country": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "currency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "name": {
+              "type": "string"
+            },
+            "rate": {
+              "type": "string",
+              "description": "例如「1 JPY ≈ 0.21 TWD」"
+            },
+            "rateSource": {
+              "$ref": "#/$defs/source"
+            }
+          }
+        },
+        "voltage": {
+          "type": "string"
+        },
+        "plugTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "emergency": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "number"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "number": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "langCode": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+          "description": "當地語言代碼（BCP 47），例如 ja、ko、th、fr；用於正確顯示當地文字"
+        }
+      }
+    },
+    "city": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "countryId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "countryId": {
+          "$ref": "#/$defs/id"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA 時區，例如 Asia/Tokyo"
+        },
+        "utcOffset": {
+          "type": "string",
+          "description": "例如 UTC+9"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "overview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "weather": {
+          "type": "string",
+          "description": "天氣概況；非預報時請註明"
+        },
+        "weatherSource": {
+          "$ref": "#/$defs/source"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "airport"
+      ],
+      "properties": {
+        "airport": {
+          "type": "string",
+          "description": "機場代碼或名稱"
+        },
+        "city": {
+          "type": "string"
+        },
+        "terminal": {
+          "type": "string"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        }
+      }
+    },
+    "flight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "flightNo",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "airline": {
+          "type": "string"
+        },
+        "flightNo": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "lodging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "cityId": {
+          "$ref": "#/$defs/id"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/$defs/text"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "checkIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date"
+          ],
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "time": {
+              "$ref": "#/$defs/time"
+            }
+          }
+        },
+        "checkOut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date"
+          ],
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "time": {
+              "$ref": "#/$defs/time"
+            }
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mapQuery": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "transportItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "pass",
+            "ticket",
+            "airport",
+            "other"
+          ],
+          "description": "pass 交通卡、ticket 車票、airport 機場往返、other 其他"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "time": {
+          "$ref": "#/$defs/timeRange"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "volatile": {
+          "$ref": "#/$defs/volatile"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "leg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "description": "步行、地鐵、JR、公車、計程車…"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "sight",
+            "food",
+            "shopping",
+            "lodging",
+            "transport"
+          ],
+          "description": "sight 景點、food 餐廳、shopping 購物、lodging 住宿、transport 交通"
+        },
+        "time": {
+          "$ref": "#/$defs/timeRange"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "next": {
+          "$ref": "#/$defs/leg"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "$ref": "#/$defs/text"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "hours": {
+              "type": "string"
+            },
+            "reservation": {
+              "type": "string",
+              "description": "訂位資訊（不含確認碼）"
+            },
+            "booked": {
+              "type": "boolean"
+            },
+            "dishes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "mapQuery": {
+              "type": "string"
+            },
+            "image": {
+              "$ref": "#/$defs/image"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "backup": {
+              "type": "string"
+            },
+            "volatile": {
+              "$ref": "#/$defs/volatile"
+            }
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "essay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body",
+        "sources"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "段落陣列"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "accessedAt": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "cityId": {
+          "$ref": "#/$defs/id"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "lodgingId": {
+          "$ref": "#/$defs/id"
+        },
+        "weather": {
+          "type": "string"
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stop"
+          }
+        },
+        "rainPlan": {
+          "type": "string"
+        },
+        "essay": {
+          "$ref": "#/$defs/essay"
+        }
+      }
+    },
+    "checkItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string"
+        },
+        "due": {
+          "$ref": "#/$defs/date"
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "tag": {
+          "enum": [
+            "weather"
+          ],
+          "description": "weather：依天氣加入，方便日後移除"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "foodPick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "cityId": {
+          "$ref": "#/$defs/id"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "dishes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "address": {
+          "$ref": "#/$defs/text"
+        },
+        "hours": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mapQuery": {
+          "type": "string"
+        },
+        "volatile": {
+          "$ref": "#/$defs/volatile"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "shoppingItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "item"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "item": {
+          "$ref": "#/$defs/text"
+        },
+        "where": {
+          "type": "string"
+        },
+        "forWhom": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "group": {
+          "type": "string",
+          "description": "分組，例如國家或城市名稱"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "phrase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "zh",
+        "local"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "group": {
+          "type": "string"
+        },
+        "zh": {
+          "type": "string"
+        },
+        "local": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "estimate": {
+                "type": "number",
+                "minimum": 0
+              },
+              "actual": {
+                "type": "number",
+                "minimum": 0
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "journalEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "body"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        }
+      }
+    },
+    "openItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "createdAt",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "enum": [
+            "overview",
+            "todo",
+            "packing",
+            "flights",
+            "lodgings",
+            "transport",
+            "days",
+            "food",
+            "shopping",
+            "contacts",
+            "phrases",
+            "budget",
+            "journal",
+            "other"
+          ]
+        },
+        "date": {
+          "$ref": "#/$defs/date",
+          "description": "關聯的日期（選填）"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/date"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "resolved",
+            "dropped"
+          ]
+        },
+        "resolvedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "resolution": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "updatedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

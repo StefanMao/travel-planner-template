@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "label": "靛藍旅箋",
+  "description": "暖紙色配靛藍與赭黃，帶一點復古郵戳的味道。",
+  "colors": {
+    "paper": "#F5F0E6",
+    "paper-deep": "#E9E1D2",
+    "card": "#FFFCF6",
+    "ink": "#232A3A",
+    "ink-soft": "#525A6C",
+    "accent": "#33507A",
+    "accent-soft": "#D5DDEA",
+    "second": "#83501A",
+    "second-soft": "#F1DFC6",
+    "line": "#D3CABA",
+    "tape": "rgba(214, 168, 92, 0.5)",
+    "on-accent": "#FFFCF6"
+  }
+}

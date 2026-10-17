@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "label": "鼠尾草晨光",
+  "description": "淺灰綠紙配深鼠尾草與杏桃色，安靜、清爽。",
+  "colors": {
+    "paper": "#F3F2EA",
+    "paper-deep": "#E6E7DA",
+    "card": "#FCFCF7",
+    "ink": "#263129",
+    "ink-soft": "#526056",
+    "accent": "#45634D",
+    "accent-soft": "#D3E0CE",
+    "second": "#8E4826",
+    "second-soft": "#F2DCCD",
+    "line": "#CBD0BE",
+    "tape": "rgba(170, 196, 150, 0.6)",
+    "on-accent": "#FCFCF7"
+  }
+}

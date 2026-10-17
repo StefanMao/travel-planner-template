@@ -1,0 +1,6 @@
+#!/bin/sh
+# git pre-commit hook：commit 前執行隱私掃描與簡體字檢查，發現問題就中止 commit。
+# 安裝：node scripts/install-hooks.mjs
+ROOT="$(git rev-parse --show-toplevel)"
+node "$ROOT/scripts/privacy-scan.mjs" --staged || exit 1
+node "$ROOT/scripts/check-zh.mjs" --staged || exit 1

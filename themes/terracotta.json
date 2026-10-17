@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "label": "赤陶手札",
+  "description": "米白紙張配赤陶紅與鼠尾草綠，像一本用了很久的手帳。",
+  "colors": {
+    "paper": "#F7F1E7",
+    "paper-deep": "#EFE4D3",
+    "card": "#FFFBF4",
+    "ink": "#352A24",
+    "ink-soft": "#64554B",
+    "accent": "#A5472B",
+    "accent-soft": "#F0D5C4",
+    "second": "#56694C",
+    "second-soft": "#DCE3D2",
+    "line": "#D8C7AF",
+    "tape": "rgba(226, 178, 96, 0.55)",
+    "on-accent": "#FFFBF4"
+  }
+}

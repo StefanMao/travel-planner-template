@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="{{HTML_CLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="{{THEME_COLOR}}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="generator" content="travel-planner-template">
+<title>{{TITLE}}</title>
+<script>
+// 在頁面內容出現前先決定版面模式，避免手機瀏覽器因 A4 頁面過寬而自動縮小整個視窗
+(function () {
+  var d = document.documentElement;
+  if (d.classList.contains('print-edition')) return;
+  function pick() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var s = Math.min((w - 140) / 1122.52, (h - 104) / 793.7);
+    return (w >= 700 && h >= 460 && s >= 0.5) ? 'book' : 'compact';
+  }
+  window.__tripPickMode = pick;
+  d.classList.add('mode-' + pick());
+})();
+</script>
+<style>
+{{FONT_FACES}}
+:root {
+{{THEME_TOKENS}}
+}
+{{STYLES}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#page-2">跳到目錄</a>
+<main id="book" class="book" data-trip-id="{{TRIP_ID}}" data-start="{{START}}" data-end="{{END}}" data-days="{{DAY_DATES}}" aria-roledescription="手冊">
+<div class="stage" data-stage>
+{{BODY}}
+</div>
+<button type="button" class="turn turn--prev no-print" data-prev aria-label="上一頁">{{ICON_PREV}}</button>
+<button type="button" class="turn turn--next no-print" data-next aria-label="下一頁">{{ICON_NEXT}}</button>
+</main>
+
+<nav class="dock no-print" aria-label="翻頁與導覽">
+  <button type="button" class="dock-btn" data-open-toc aria-haspopup="dialog">{{ICON_TOC}}<span>目錄</span></button>
+  <button type="button" class="dock-btn" data-prev aria-label="上一頁">{{ICON_PREV}}<span>上一頁</span></button>
+  <p class="dock-page" aria-live="polite"><strong data-page-no>1</strong> / {{PAGE_COUNT}}<span class="dock-label" data-page-label></span></p>
+  <button type="button" class="dock-btn" data-next aria-label="下一頁">{{ICON_NEXT}}<span>下一頁</span></button>
+  <a class="dock-btn" href="#ch-days" data-dock-today aria-disabled="true">{{ICON_TODAY}}<span>今天</span></a>
+</nav>
+
+<dialog class="sheet no-print" id="toc" aria-labelledby="toc-h">
+  <div class="sheet-head"><h2 id="toc-h">目錄</h2><button type="button" class="btn btn--icon" data-close aria-label="關閉目錄">{{ICON_CLOSE}}</button></div>
+  <nav aria-label="章節目錄">{{TOC}}</nav>
+</dialog>
+
+<dialog class="sheet sheet--detail no-print" id="detail" aria-label="詳細資訊">
+  <div class="sheet-head"><h2>詳細資訊</h2><button type="button" class="btn btn--icon" data-close aria-label="關閉">{{ICON_CLOSE}}</button></div>
+  <div class="detail-body" data-detail-body></div>
+</dialog>
+
+<dialog class="showcase no-print" id="showcase" aria-label="展示模式">
+  <button type="button" class="btn btn--icon showcase-close" data-close aria-label="關閉展示模式">{{ICON_CLOSE}}</button>
+  <p class="showcase-hint" data-showcase-hint></p>
+  <p class="showcase-local" data-showcase-local></p>
+  <p class="showcase-zh" data-showcase-zh></p>
+</dialog>
+
+<div class="toast no-print" role="status" aria-live="polite" data-toast></div>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

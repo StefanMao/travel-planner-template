@@ -1,0 +1,28 @@
+{
+  "name": "travel-planner-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "通用旅遊手冊模板：資料 + 固定模板 → 單一檔案、離線可用、可列印的旅遊手冊 HTML",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && node scripts/fetch-fonts.mjs && node scripts/install-hooks.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "build": "node scripts/build.mjs",
+    "build:example": "node scripts/build.mjs examples/tokyo-sample",
+    "validate": "node scripts/validate.mjs",
+    "trip": "node scripts/trip.mjs",
+    "themes": "node scripts/theme.mjs",
+    "scan": "node scripts/privacy-scan.mjs",
+    "check:zh": "node scripts/check-zh.mjs",
+    "hooks": "node scripts/install-hooks.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.5",
+    "subset-font": "2.9.0"
+  }
+}

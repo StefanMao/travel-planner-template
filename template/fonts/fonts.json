@@ -1,0 +1,16 @@
+{
+  "title": {
+    "family": "Trip Title",
+    "file": "LXGWWenKaiTC-Bold.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lxgwwenkaitc/LXGWWenKaiTC-Bold.ttf",
+    "license": "OFL-LXGWWenKaiTC.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/lxgwwenkaitc/OFL.txt"
+  },
+  "body": {
+    "family": "Trip Body",
+    "file": "Huninn-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/huninn/Huninn-Regular.ttf",
+    "license": "OFL-Huninn.txt",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/huninn/OFL.txt"
+  }
+}

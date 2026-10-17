@@ -15,3 +15,7 @@ node_modules/
 *.log
 .env
 .env.*
+
+# 字型原始檔體積大（約 30MB），由 npm run fonts 下載；授權檔 OFL-*.txt 與 fonts.json 仍進版控
+template/fonts/*.ttf
+template/fonts/*.otf

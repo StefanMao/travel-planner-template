@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "色系 themes/<代號>.json",
+  "description": "色系只能定義顏色，不能影響版面。檔名（不含 .json）就是色系代號，在 trip.json 的 trip.theme 指定。",
+  "type": "object",
+  "required": ["label", "colors"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "label": { "type": "string", "minLength": 1, "description": "顯示名稱，例如「赤陶手札」" },
+    "description": { "type": "string", "description": "一句話描述色系氛圍" },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paper", "paper-deep", "card", "ink", "ink-soft", "accent", "accent-soft", "second", "second-soft", "line", "tape", "on-accent"],
+      "properties": {
+        "paper": { "$ref": "#/$defs/color", "description": "頁面底色（紙張）" },
+        "paper-deep": { "$ref": "#/$defs/color", "description": "較深的紙色：側欄、目錄底、標籤" },
+        "card": { "$ref": "#/$defs/color", "description": "卡片底色" },
+        "ink": { "$ref": "#/$defs/color", "description": "主要文字" },
+        "ink-soft": { "$ref": "#/$defs/color", "description": "次要文字" },
+        "accent": { "$ref": "#/$defs/color", "description": "主色：章節編號、Day 數字、按鈕、封底" },
+        "accent-soft": { "$ref": "#/$defs/color", "description": "主色淡色：封面底、標籤" },
+        "second": { "$ref": "#/$defs/color", "description": "輔色：候選印章、雨天備案、提醒" },
+        "second-soft": { "$ref": "#/$defs/color", "description": "輔色淡色" },
+        "line": { "$ref": "#/$defs/color", "description": "框線、虛線、點格" },
+        "tape": { "$ref": "#/$defs/color", "description": "紙膠帶（可半透明）" },
+        "on-accent": { "$ref": "#/$defs/color", "description": "放在主色上的文字" },
+        "desk": { "$ref": "#/$defs/color", "description": "（選填）書本後方的桌面背景" }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^(#[0-9A-Fa-f]{6}|rgba\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*(0|1|0?\\.\\d+)\\s*\\))$",
+      "description": "#RRGGBB 或 rgba(r, g, b, a)"
+    }
+  }
+}
