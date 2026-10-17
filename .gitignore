@@ -1,0 +1,17 @@
+# 真實行程與個人資料（repo 為公開，一律不進版控）
+/trips/
+**/private/
+secrets.json
+*.secrets.json
+
+# build 產物與備份
+dist/
+history/
+*.generated.html
+
+# 依賴與暫存
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
